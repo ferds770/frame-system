@@ -1,0 +1,111 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+model User {
+  id        String   @id @default(uuid())
+  email     String   @unique
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+  Frames    Frame[]
+}
+
+model Frame {
+  id              String          @id @default(uuid())
+  frameId         String          @unique
+  title           String
+  declarant       String
+  declaration     String
+  intent          String?
+  category        String?
+  ownershipStatus String
+  rights          String?
+  licenseType     String?
+  hash            String
+  fCode           String
+  codecPacket     CodecPacket?
+  status          FrameStatus     @default(DRAFT)
+  evidence        Evidence[]
+  witnesses       Witness[]
+  ownershipHistory OwnershipHistory[]
+  auditEvents     AuditEvent[]
+  governanceRecords GovernanceRecord[]
+  createdAt       DateTime        @default(now())
+  updatedAt       DateTime        @updatedAt
+}
+
+model Declaration {
+  id        String   @id @default(uuid())
+  content   String
+  frame     Frame    @relation(fields: [frameId], references: [id])
+  frameId   String
+  createdAt DateTime @default(now())
+}
+
+model CodecPacket {
+  id        String   @id @default(uuid())
+  metadata  String
+  frame     Frame    @relation(fields: [frameId], references: [id])
+  frameId   String
+  createdAt DateTime @default(now())
+}
+
+model Evidence {
+  id        String   @id @default(uuid())
+  content   String
+  frame     Frame    @relation(fields: [frameId], references: [id])
+  frameId   String
+  createdAt DateTime @default(now())
+}
+
+model Witness {
+  id        String   @id @default(uuid())
+  name      String
+  frame     Frame    @relation(fields: [frameId], references: [id])
+  frameId   String
+  createdAt DateTime @default(now())
+}
+
+model OwnershipHistory {
+  id        String   @id @default(uuid())
+  owner     String
+  frame     Frame    @relation(fields: [frameId], references: [id])
+  frameId   String
+  createdAt DateTime @default(now())
+}
+
+model HashRecord {
+  id        String   @id @default(uuid())
+  hash      String
+  createdAt DateTime @default(now())
+}
+
+model AuditEvent {
+  id        String   @id @default(uuid())
+  action    String
+  frame     Frame    @relation(fields: [frameId], references: [id])
+  frameId   String
+  createdAt DateTime @default(now())
+}
+
+model GovernanceRecord {
+  id        String   @id @default(uuid())
+  content   String
+  frame     Frame    @relation(fields: [frameId], references: [id])
+  frameId   String
+  createdAt DateTime @default(now())
+}
+
+enum FrameStatus {
+  DRAFT
+  CODEC_STRUCTURAL
+  CODEC_VERIFIED
+  RATIFIED
+  SUPERSEDED
+  REVOKED
+}
