@@ -1,0 +1,11 @@
+{
+  "name": "frame-core-pilot",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "engines": { "node": ">=24 <25" },
+  "scripts": {
+    "test": "node --test",
+    "frame": "node cli.mjs"
+  }
+}
