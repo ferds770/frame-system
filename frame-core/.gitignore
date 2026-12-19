@@ -1,0 +1,11 @@
+node_modules/
+*.sqlite
+*.sqlite-*
+*.db
+*.db-*
+*.pem
+*.packet.json
+*.policy.json
+*.draft.json
+.env*
+pilot-data/
